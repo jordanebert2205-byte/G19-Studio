@@ -1,0 +1,18 @@
+G19 Studio  |  Windows x64
+
+Launch G19Studio.exe. Changes go straight to the LCD. If Windows assigns a different driver after a port change, rerun Setup. No administrator rights are needed for Studio. Memory Integrity stays enabled. LGS is optional for the LCD. Leave it installed if you rely on its macros, profiles or other devices.
+
+Left and Right switch pages. Up and Down change key brightness. Menu opens or closes the LCD list. Inside the list, arrows highlight a page and OK selects it. Back cancels or returns to the previous page. Settings opens Studio. OK outside the list opens it or advances Gallery. Studio shows the last LCD button received. Switch off Rotate screens if you want only manual changes.
+
+Use Pick colour to set the keyboard backlight. Adjust Brightness with the slider. Studio remembers the chosen lighting and reapplies it on launch.
+
+Dashboard supports four selectors, grid or list, and three accent colours. Performance shows CPU, RAM, AMD GPU load and temperatures from the installed AMD driver. Dashes mean the data was unavailable. CPU temperature is unavailable on this system.
+
+Now playing prioritises the Spotify desktop session and falls back to the current Windows media session. Start playback in Spotify. Artwork and text depend on the player sharing them. No Spotify credentials are needed.
+
+Enter a city and press Set city. Studio sends that city to Open-Meteo geocoding, uses the first match and refreshes conditions every 20 minutes. Clear the field and press Set city to turn it off. Weather data from https://open-meteo.com/ under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Choose images or drop several files onto Studio to replace the current slideshow. GIFs loop. The interval controls both photo changes and optional screen rotation. Disable screen rotation to stay in Gallery. Crop to fill trims the edges.
+
+The close button hides Studio. Double-click its tray icon to reopen. Use Exit in the tray menu to stop. Start at sign-in is optional and uses the current user's Run entry named G19Studio. Uncheck before moving or deleting the executable. Settings and image paths are stored in %LOCALAPPDATA%\G19Studio\settings.json.
+
