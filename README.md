@@ -1,8 +1,10 @@
-# G19 Studio
+# G19 Studio by Weathered Orchid
 
 Drive a Logitech G19 colour LCD and keyboard backlight on Windows x64 without Logitech Gaming Software. Studio uses Microsoft WinUSB for the LCD and the existing HID driver for lighting. Memory Integrity can stay on.
 
 **[Download G19 Studio Setup](https://github.com/jordanebert2205-byte/G19-Studio/raw/refs/heads/main/G19Studio-Setup.exe)** · [SHA-256](SHA256SUMS.txt) · [Controls and settings](Guide.txt)
+
+**Version 1.0.1 · Windows x64 · Unsigned** · [MIT licence](LICENSE) · [Code signing policy](SIGNING.md) · [Privacy](PRIVACY.md) · [Windows build](https://github.com/jordanebert2205-byte/G19-Studio/actions/workflows/windows.yml)
 
 ## Install or reinstall
 
@@ -29,9 +31,14 @@ To remove Studio, turn off Start at sign-in, exit via the tray, remove its two s
 
 ## Build and verification
 
-Run .\Build.ps1 in PowerShell from the source directory on x64 Windows with the .NET Framework compiler and Windows WinMetadata installed. The generated setup in bin embeds Studio and Guide.txt. Each rebuild can produce a new hash.
+Run .\Build.ps1 in PowerShell from the source directory on x64 Windows with the .NET Framework compiler and Windows WinMetadata installed. The generated setup in bin embeds Studio, Guide.txt, LICENSE and PRIVACY.md. Build.ps1 verifies both executable versions and compares all embedded files with their inputs. Each rebuild can produce a new hash. GitHub Actions builds from source independently of the prebuilt download on main and uploads unsigned artifacts. The original 1.0.1 download was built locally.
 
 Tested discovery, extraction, RGB interface detection and all six LCD modes on an existing WinUSB-equipped G19. The original binding method worked on that machine. A clean Windows installation has not been tested with this package.
 
+## Code signing policy
+
+See the [signing policy](SIGNING.md) for review responsibilities and the planned signing process. This release has no certificate. Weathered Orchid is the project name shown in file properties, not a verified Windows publisher.
+
 Independent project, unaffiliated with Logitech. Protocol references include [G19 display research](https://github.com/endlessmind/Logitech-G19-display-reverse-engineering) and [G19USB](https://github.com/MagicMau/G19USB). Weather data from [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 

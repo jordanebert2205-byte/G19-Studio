@@ -16,6 +16,7 @@ using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
+[assembly: System.Reflection.AssemblyTitle("G19 Studio")]
 class PanelApp : Form {
 
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern SafeFileHandle CreateFile(string name,uint access,int share,IntPtr sa,int mode,int flags,IntPtr template);
@@ -280,7 +281,7 @@ class PanelApp : Form {
  Timer timer=new Timer{Interval=32};
  PanelApp(bool hidden,bool test){
  Settings cfg=new Settings();try{cfg=new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(config))??cfg;}catch{}
- Text="G19 Studio";BackColor=bg;ForeColor=Color.White;Font=new Font("Segoe UI",10);ClientSize=new Size(750,593);MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;StartPosition=FormStartPosition.CenterScreen;
+ Text="G19 Studio  |  Weathered Orchid";BackColor=bg;ForeColor=Color.White;Font=new Font("Segoe UI",10);ClientSize=new Size(750,593);MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;StartPosition=FormStartPosition.CenterScreen;
  Put(new Label{Text="G19   /   STUDIO",Font=new Font("Segoe UI",15,FontStyle.Bold),ForeColor=Color.Turquoise},24,19,255,35);
  state=TextAt(connection,395,26,330);
  Put(lcd,25,74,320,240);
@@ -325,6 +326,7 @@ class PanelApp : Form {
  if(!first){if(!args.Contains("--tray"))reopen.Set();return;}
  Application.Run(new PanelApp(args.Contains("--tray"),args.Contains("--test")));}}
 }
+
 
 
 

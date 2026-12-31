@@ -5,7 +5,7 @@ using System.IO;
 using System.Reflection;
 using Microsoft.Win32;
 [assembly: AssemblyTitle("G19 Studio Setup")]
-[assembly: AssemblyVersion("1.0.0.0")]
+
 [assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
 class Installer {
     static string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","G19 Studio");
@@ -24,9 +24,18 @@ class Installer {
     }
     static void Extract(string folder){
         Directory.CreateDirectory(folder);
-        foreach(string file in new[]{"G19Studio.exe","Guide.txt"}){
+        foreach(string file in new[]{"G19Studio.exe","Guide.txt","PRIVACY.md","LICENSE"}){
             using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream(file))
             using(var dest=File.Create(Path.Combine(folder,file)))src.CopyTo(dest);
+        }
+    }
+    static void ShowPrivacy(){
+        using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("PRIVACY.md")))
+        using(var box=new Form{Text="G19 Studio | Privacy policy",Width=680,Height=560,StartPosition=FormStartPosition.CenterScreen}){
+            var text=new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,Text=reader.ReadToEnd().Replace("\r","").Replace("\n",Environment.NewLine)};
+            var next=new Button{Text="Continue",Dock=DockStyle.Bottom,Height=40,DialogResult=DialogResult.OK};
+            box.Controls.Add(text);box.Controls.Add(next);
+            if(box.ShowDialog()!=DialogResult.OK)throw new OperationCanceledException("Setup cancelled.");
         }
     }
     static bool Ready(){
@@ -53,8 +62,18 @@ class Installer {
                 return Driver.Bind(true);
             }
             if(args.Length!=0)return 1;
-            if(!Ask("Install G19 Studio 1.0 for this user?\n\nConnect one powered Logitech G19. Setup adds Start menu and desktop shortcuts and starts Studio in the tray at sign-in. You can turn this off in Studio.\n\nOnly LCD driver setup needs administrator approval. Memory Integrity stays unchanged."))return 0;
+            if(!Ask("Install G19 Studio 1.0.1 by Weathered Orchid for this user?\n\nConnect one powered Logitech G19. Setup adds Start menu and desktop shortcuts and starts Studio in the tray at sign-in. You can turn this off in Studio.\n\nOnly LCD driver setup needs administrator approval. Memory Integrity stays unchanged."))return 0;
             if(Process.GetProcessesByName("G19Studio").Length!=0)throw new Exception("Exit G19 Studio from its tray menu, then run Setup again.");
+            ShowPrivacy();
+            string prefs=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"G19Studio","settings.json");
+            if(File.Exists(prefs)){
+                var json=new System.Web.Script.Serialization.JavaScriptSerializer();
+                var saved=json.Deserialize<System.Collections.Generic.Dictionary<string,object>>(File.ReadAllText(prefs));
+                if(saved.ContainsKey("City")&&!String.IsNullOrWhiteSpace(Convert.ToString(saved["City"]))&&!Ask("Continue sending the saved city to Open-Meteo for weather? Choose No to clear the city.")){
+                    saved["City"]="";
+                    File.WriteAllText(prefs,json.Serialize(saved));
+                }
+            }
             Device.Instance();
             bool reboot=false;
             if(!Ready()){
@@ -81,4 +100,5 @@ class Installer {
         }
     }
 }
+
 
